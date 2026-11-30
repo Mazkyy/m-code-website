@@ -33,7 +33,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div className="pointer-events-none absolute -top-40 right-[-10%] size-[36rem] rounded-full bg-accent/10 blur-[120px]" />
         <div className="container-page relative grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div className="animate-fade-up space-y-7">
-            <Eyebrow>{dict.hero.eyebrow}</Eyebrow>
             <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl">
               <span className="text-fg">{dict.hero.title1}</span>{" "}
               <span className="text-gradient">{dict.hero.title2}</span>{" "}

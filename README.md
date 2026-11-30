@@ -1,6 +1,6 @@
 # M-Code — verkkosivusto v2
 
-Kaksikielinen (fi/en) portfoliosivusto M-Code-harrastekoodausbrändille.
+M-Coden kaksikielinen (fi/en) portfoliosivusto.
 
 **Teknologiat:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · MDX · Motion · cmdk
 

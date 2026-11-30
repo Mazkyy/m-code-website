@@ -4,7 +4,7 @@ export const en: Dictionary = {
   meta: {
     title: "M-Code — Modern web solutions",
     description:
-      "M-Code is the hobby coding brand of Matias Järvinen: modern web apps, tools and systems built with React and TypeScript.",
+      "M-Code: modern web apps, tools and systems built with React and TypeScript.",
   },
   nav: {
     home: "Home",
@@ -19,11 +19,10 @@ export const en: Dictionary = {
     search: "Search…",
   },
   hero: {
-    eyebrow: "Hobby coding brand · Finland",
     title1: "I build systems",
     title2: "that make everyday work",
     titleAccent: "smoother.",
-    lead: "I'm Matias. Under the name M-Code I design and build modern web apps, tools and server systems, with a focus on React and TypeScript.",
+    lead: "Under the name M-Code I design and build modern web apps, tools and server systems, with a focus on React and TypeScript.",
     ctaProjects: "View projects",
     ctaContact: "Get in touch",
     terminalHint: "Try: help",
@@ -199,7 +198,7 @@ export const en: Dictionary = {
   terminal: {
     welcome: "M-Code terminal v2.0. Type 'help' to see the commands.",
     help: "Commands: about, projects, stack, tools, blog, contact, lang, clear",
-    about: "Matias / M-Code: web developer from Finland. React + TypeScript ❤",
+    about: "M-Code: web development from Finland. React + TypeScript ❤",
     notFound: "Command not found:",
     opening: "Opening",
   },

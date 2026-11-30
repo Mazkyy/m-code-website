@@ -2,7 +2,7 @@ export const fi = {
   meta: {
     title: "M-Code — Moderneja web-ratkaisuja",
     description:
-      "M-Code on Matias Järvisen harrastekoodausbrändi: moderneja web-sovelluksia, työkaluja ja järjestelmiä Reactilla ja TypeScriptillä.",
+      "M-Code: moderneja web-sovelluksia, työkaluja ja järjestelmiä Reactilla ja TypeScriptillä.",
   },
   nav: {
     home: "Etusivu",
@@ -17,11 +17,10 @@ export const fi = {
     search: "Hae…",
   },
   hero: {
-    eyebrow: "Harrastekoodausbrändi · Suomi",
     title1: "Rakennan järjestelmiä,",
     title2: "jotka tekevät arjesta",
     titleAccent: "sujuvampaa.",
-    lead: "Olen Matias. M-Coden nimellä suunnittelen ja rakennan moderneja web-sovelluksia, työkaluja ja palvelinjärjestelmiä. Pääpaino on Reactissa ja TypeScriptissä.",
+    lead: "M-Coden nimellä suunnittelen ja rakennan moderneja web-sovelluksia, työkaluja ja palvelinjärjestelmiä. Pääpaino on Reactissa ja TypeScriptissä.",
     ctaProjects: "Katso projektit",
     ctaContact: "Ota yhteyttä",
     terminalHint: "Kokeile: help",
@@ -197,7 +196,7 @@ export const fi = {
   terminal: {
     welcome: "M-Code terminaali v2.0. Kirjoita 'help' nähdäksesi komennot.",
     help: "Komennot: about, projects, stack, tools, blog, contact, lang, clear",
-    about: "Matias / M-Code: web-kehittäjä Suomesta. React + TypeScript ❤",
+    about: "M-Code: web-kehitystä Suomesta. React + TypeScript ❤",
     notFound: "Komentoa ei löytynyt:",
     opening: "Avataan",
   },

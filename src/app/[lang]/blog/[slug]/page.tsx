@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
       canonical: `/${lang}/blog/${slug}`,
       languages: { fi: `/fi/blog/${slug}`, en: `/en/blog/${slug}` },
     },
-    openGraph: { type: "article", publishedTime: post.date, authors: [site.author] },
+    openGraph: { type: "article", publishedTime: post.date, authors: [site.name] },
   };
 }
 
@@ -40,7 +40,7 @@ export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug
     "@type": "BlogPosting",
     headline: post.title[lang],
     datePublished: post.date,
-    author: { "@type": "Person", name: site.author },
+    author: { "@type": "Organization", name: site.name, url: site.url },
     inLanguage: lang,
   };
 

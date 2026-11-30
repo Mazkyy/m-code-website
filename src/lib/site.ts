@@ -1,5 +1,6 @@
 export const site = {
   name: "M-Code",
+  /** Real name — shown only in the footer copyright line. */
   author: "Matias Järvinen",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   github: "https://github.com/Mazkyy",
