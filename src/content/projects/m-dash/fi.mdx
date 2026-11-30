@@ -1,0 +1,20 @@
+## Ongelma
+
+FiveM- ja RedM-palvelinten valmiit lokitukset eivät riitä, kun pitää ymmärtää, mitä palvelimella oikeasti tapahtuu. Missä raha liikkuu? Kuka käyttää bugia hyväkseen? Toimivatko järjestelmät niin kuin pitää? Tiedot ovat hajallaan tietokannassa ja konsolissa, eikä niistä saa kokonaiskuvaa.
+
+## Ratkaisu
+
+M-Dash on pelipalvelimille suunniteltu hallintapaneeli, joka kokoaa palvelimen tilan, talouden ja tapahtumat yhteen näkymään.
+
+- **Palvelin**: pelaajamäärä reaaliajassa, vuorokauden huippu, pelaajamäärän historia sekä käynnissä olevat resurssit
+- **Talous**: rahaa liikkeellä, mediaanivarallisuus, rikkaimman 10 %:n osuus, Gini-kerroin, rahan jakautuminen, päivittäiset rahavirrat ja yritysten kassat
+- **Lokit**: kattava ja haettava tapahtumaloki suodattimilla ja live-tilalla. Väärinkäytösepäilyt, kuten mahdollinen godmode, nousevat esiin heti.
+- **Käyttäjät ja oikeudet**: kirjautuminen Discordilla (Better Auth), ryhmäpohjaiset oikeudet, estot ja muutosloki
+
+## Joustava integraatio
+
+M-Dash ei ole sidottu yhteen palvelimeen. Sen voi ottaa käyttöön missä tahansa vastaavassa projektissa, jossa järjestelmien omat lokitukset eivät riitä. Dataa voi hakea kahdella tavalla:
+
+- **Tunneloitu tietokantayhteys** rajatuilla, vain tarvittaviin tietoihin rajoitetuilla oikeuksilla
+- **Suora API-yhteys** toiseen järjestelmään
+

@@ -1,0 +1,20 @@
+## The problem
+
+The built-in logging in FiveM and RedM servers isn't enough when you need to understand what's really happening on the server. Where is the money moving? Who is exploiting a bug? Are the systems working as intended? The data is scattered across the database and the console, with no overall picture.
+
+## The solution
+
+M-Dash is an admin dashboard built for game servers. It brings the server's status, economy and events together in one place.
+
+- **Server**: live player count, 24-hour peak, player count history and running resources
+- **Economy**: money in circulation, median wealth, the top 10% share, Gini coefficient, money distribution, daily cash flows and company balances
+- **Logs**: a comprehensive, searchable event log with filters and live mode. Suspected abuse, such as possible godmode, surfaces immediately.
+- **Users & permissions**: sign-in with Discord (Better Auth), group-based permissions, bans and a change log
+
+## Flexible integration
+
+M-Dash isn't tied to a single server. It can be deployed in any similar project where the systems' own logging falls short. Data can be fetched in two ways:
+
+- **A tunnelled database connection** with restricted permissions limited to the data that's needed
+- **A direct API connection** to another system
+

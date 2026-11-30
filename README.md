@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# M-Code — verkkosivusto v2
 
-## Getting Started
+Kaksikielinen (fi/en) portfoliosivusto M-Code-harrastekoodausbrändille.
 
-First, run the development server:
+**Teknologiat:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · MDX · Motion · cmdk
+
+## Kehitys
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000 → ohjaa /fi tai /en selaimen kielen mukaan
+npm run build    # tuotantobuild
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Kopioi `.env.example` → `.env.local` ja täytä tarvittaessa:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Muuttuja | Käyttö |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Julkinen osoite (canonical, sitemap, OG) |
+| `NEXT_PUBLIC_DISCORD_URL` | Discord-linkki (piilossa, jos tyhjä) |
+| `CONTACT_WEBHOOK_URL` | Yhteydenottolomakkeen viestit esim. Discord-webhookiin. Ilman tätä viestit tulostuvat palvelimen konsoliin. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Rakenne
 
-## Learn More
+```
+src/
+├─ app/[lang]/            # kaikki sivut kieliprefiksin alla (/fi, /en)
+│  ├─ page.tsx            # etusivu (terminaali-hero, osaaminen, projektit…)
+│  ├─ projects/[slug]/    # case-sivut (MDX)
+│  ├─ blog/[slug]/        # blogikirjoitukset (MDX)
+│  ├─ tools/rengaslaskuri # rengaslaskuri
+│  ├─ uses/  contact/
+│  └─ opengraph-image.tsx # automaattinen OG-kuva
+├─ content/
+│  ├─ projects.ts         # projektien metatiedot (fi + en)
+│  ├─ projects/<slug>/{fi,en}.mdx
+│  ├─ posts.ts            # blogin metatiedot
+│  └─ blog/<slug>/{fi,en}.mdx
+├─ i18n/dictionaries/     # käyttöliittymän tekstit (fi.ts on tyyppien lähde)
+├─ components/            # header, footer, komentopaletti, terminaali…
+├─ lib/                   # site-asetukset, apufunktiot, rengaslaskennat
+└─ proxy.ts               # kieliohjaus (/ → /fi tai /en)
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Uuden projektin lisääminen
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Lisää merkintä tiedostoon `src/content/projects.ts`.
+2. Luo `src/content/projects/<slug>/fi.mdx` ja `en.mdx`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Uuden blogikirjoituksen lisääminen
 
-## Deploy on Vercel
+1. Lisää merkintä tiedostoon `src/content/posts.ts`.
+2. Luo `src/content/blog/<slug>/fi.mdx` ja `en.mdx`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Pikanäppäimet
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Ctrl/⌘ + K**: komentopaletti (navigointi, kielen vaihto, linkit)
+- Etusivun terminaali: `help`, `about`, `stack`, `ls`, `cd <projekti>`, `projects`, `lang`, `clear`…

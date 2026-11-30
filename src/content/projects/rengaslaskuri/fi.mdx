@@ -1,0 +1,16 @@
+## Ongelma
+
+Kun autoon harkitsee uutta rengaskokoa, tärkeimmät kysymykset ovat aina samat: muuttuuko renkaan halkaisija, kuinka paljon nopeusmittari heittää ja onko ero vielä turvallisissa rajoissa. Laskeminen käsin on hidasta ja virhealtista.
+
+## Ratkaisu
+
+Rengaslaskuri vertaa kahta rengaskokoa rinnakkain ja näyttää erot heti, kun arvoja muuttaa:
+
+- **Halkaisija ja vierintäkehä** millimetreinä ja prosentteina
+- **Sivuseinän korkeus** kummallekin renkaalle
+- **Nopeusmittarin poikkeama**: mitä mittari näyttää ja mikä on todellinen nopeus
+- **Värikoodattu tulkinta**: pieni, kohtalainen tai merkittävä ero
+
+## Toteutus
+
+Uudessa versiossa laskuri on React-komponentti, joka laskee kaiken selaimessa ilman sivunlatauksia. Se toimii yhtä hyvin puhelimella kuin työpöydällä.
