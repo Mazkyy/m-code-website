@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CommandPalette } from "@/components/command-palette";
+import { TerrainBackground } from "@/components/terrain-background";
 import { projects } from "@/content/projects";
 import { tools } from "@/content/tools";
 
@@ -63,6 +64,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         >
           {dict.nav.skip}
         </a>
+        <TerrainBackground />
         <SiteHeader lang={lang} nav={dict.nav} />
         <main id="main" className="flex-1">
           {children}

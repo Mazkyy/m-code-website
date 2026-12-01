@@ -6,6 +6,7 @@ import type { Dictionary } from "@/i18n/dictionaries/fi";
 import type { Project } from "@/content/projects";
 import { cn } from "@/lib/cn";
 import { Tag } from "./ui";
+import { Tilt } from "./tilt";
 
 export function ProjectArt({
   project,
@@ -63,32 +64,34 @@ export function ProjectCard({
   large?: boolean;
 }) {
   return (
-    <Link
-      href={`/${lang}/projects/${project.slug}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_20px_60px_-20px_rgb(0_0_0/0.8)]"
-    >
-      <ProjectArt project={project} className={large ? "h-56" : "h-40"} />
-      <div className="flex flex-1 flex-col gap-3 p-6">
-        <div className="flex items-center justify-between gap-3">
-          <span className="flex items-center gap-1.5 font-mono text-[11px] text-fg-subtle uppercase">
-            <span
-              className={cn(
-                "size-1.5 rounded-full",
-                project.status === "live" ? "bg-accent" : project.status === "wip" ? "bg-warn" : "bg-fg-subtle",
-              )}
-            />
-            {labels.status[project.status]}
-          </span>
-          <ArrowUpRight className="size-5 text-fg-subtle transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+    <Tilt className="rounded-2xl">
+      <Link
+        href={`/${lang}/projects/${project.slug}`}
+        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-[border-color,box-shadow] duration-300 hover:border-border-strong hover:shadow-[0_20px_60px_-20px_rgb(0_0_0/0.8)]"
+      >
+        <ProjectArt project={project} className={large ? "h-56" : "h-40"} />
+        <div className="flex flex-1 flex-col gap-3 p-6">
+          <div className="flex items-center justify-between gap-3">
+            <span className="flex items-center gap-1.5 font-mono text-[11px] text-fg-subtle uppercase">
+              <span
+                className={cn(
+                  "size-1.5 rounded-full",
+                  project.status === "live" ? "bg-accent" : project.status === "wip" ? "bg-warn" : "bg-fg-subtle",
+                )}
+              />
+              {labels.status[project.status]}
+            </span>
+            <ArrowUpRight className="size-5 text-fg-subtle transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+          </div>
+          <h3 className="text-xl font-semibold tracking-tight text-fg">{project.title[lang]}</h3>
+          <p className="text-sm text-pretty text-fg-muted">{project.summary[lang]}</p>
+          <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
+            {project.tech.map((t) => (
+              <Tag key={t}>{t}</Tag>
+            ))}
+          </div>
         </div>
-        <h3 className="text-xl font-semibold tracking-tight text-fg">{project.title[lang]}</h3>
-        <p className="text-sm text-pretty text-fg-muted">{project.summary[lang]}</p>
-        <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
-          {project.tech.map((t) => (
-            <Tag key={t}>{t}</Tag>
-          ))}
-        </div>
-      </div>
-    </Link>
+      </Link>
+    </Tilt>
   );
 }

@@ -6,6 +6,7 @@ import { projects } from "@/content/projects";
 import { stack } from "@/lib/site";
 import { Terminal } from "@/components/terminal";
 import { Reveal } from "@/components/reveal";
+import { Tilt } from "@/components/tilt";
 import { ButtonLink, Eyebrow, SectionHeading } from "@/components/ui";
 import { ProjectCard } from "@/components/project-card";
 import { CtaSection } from "@/components/cta-section";
@@ -29,8 +30,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       {/* ───────── Hero ───────── */}
       <section className="relative -mt-16 overflow-hidden pt-16">
-        <div className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,black,transparent)]" />
-        <div className="pointer-events-none absolute -top-40 right-[-10%] size-[36rem] rounded-full bg-accent/10 blur-[120px]" />
         <div className="container-page relative grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div className="animate-fade-up space-y-7">
             <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl">
@@ -58,7 +57,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               ))}
             </dl>
           </div>
-          <div className="animate-fade-up [animation-delay:150ms]">
+          <Tilt max={5} glare={false} className="animate-fade-up rounded-2xl [animation-delay:150ms]">
             <Terminal
               lang={lang}
               labels={dict.terminal}
@@ -66,7 +65,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               stack={stack.map((s) => s.name)}
               projects={projects.map((p) => ({ slug: p.slug, title: p.title[lang] }))}
             />
-          </div>
+          </Tilt>
         </div>
       </section>
 
@@ -108,13 +107,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             const Icon = focusIcons[i];
             return (
               <Reveal key={item.title} delay={i * 0.06}>
-                <div className="group h-full rounded-2xl border border-border bg-surface p-7 transition-colors hover:border-border-strong">
-                  <div className="mb-5 grid size-11 place-items-center rounded-xl border border-border bg-bg-elevated text-accent transition-colors group-hover:bg-accent group-hover:text-accent-fg">
-                    <Icon className="size-5" />
+                <Tilt className="rounded-2xl">
+                  <div className="group h-full rounded-2xl border border-border bg-surface/80 p-7 backdrop-blur-sm transition-colors hover:border-border-strong">
+                    <div className="mb-5 grid size-11 place-items-center rounded-xl border border-border bg-bg-elevated text-accent transition-colors group-hover:bg-accent group-hover:text-accent-fg">
+                      <Icon className="size-5" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-fg">{item.title}</h3>
+                    <p className="mt-2 text-fg-muted">{item.text}</p>
                   </div>
-                  <h3 className="text-lg font-semibold text-fg">{item.title}</h3>
-                  <p className="mt-2 text-fg-muted">{item.text}</p>
-                </div>
+                </Tilt>
               </Reveal>
             );
           })}
